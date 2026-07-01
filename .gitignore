@@ -1,0 +1,25 @@
+# 临时上传目录
+.uploads/
+
+# Python后端缓存与虚拟环境
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+*.log
+*.env
+
+# 前端依赖打包文件
+node_modules/
+dist/
+build/
+
+# 向量索引大文件
+*.index
+*.faiss
+model_cache/
+
+# 系统垃圾文件
+Thumbs.db
+.DS_Store
