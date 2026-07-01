@@ -71,6 +71,17 @@ def multimodal_search(
 
     # 从数据库获取所有藏品
     items = HeritageItem.query.all()
+ 
+    # 图像特征调试输出
+    print("图像特征张量维度：", img_feat.shape)
+    print("图像特征均值：", torch.mean(img_feat).item())
+
+    # 文本特征调试输出
+    print("文本特征张量维度：", text_feat.shape)
+
+    # 图文匹配相似度
+    sim_matrix = torch.matmul(img_feat, text_feat.T)
+    print("图文相似度矩阵：\n", sim_matrix)
 
     results = []
     for item in items:
