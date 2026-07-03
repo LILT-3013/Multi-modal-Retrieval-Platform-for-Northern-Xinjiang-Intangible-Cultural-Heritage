@@ -9,12 +9,12 @@
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb detail-breadcrumb">
                 <li class="breadcrumb-item">
-                    <a href="{{ url_for('index') }}">
+                    <a href="{{ url_for('main.index') }}">
                         <i class="bi bi-house-door me-1"></i>首页
                     </a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ url_for('manage') }}">资料库</a>
+                    <a href="{{ url_for('main.manage') }}">资料库</a>
                 </li>
                 <li class="breadcrumb-item active" aria-current="page">
                     {{ item.name if item else '藏品详情' }}
@@ -107,10 +107,10 @@
 
         <!-- 返回按钮 -->
         <div class="text-center">
-            <a href="{{ url_for('index') }}" class="btn btn-back">
+            <a href="{{ url_for('main.index') }}" class="btn btn-back">
                 <i class="bi bi-arrow-left me-2"></i>返回检索
             </a>
-            <a href="{{ url_for('manage') }}" class="btn btn-back ms-2">
+            <a href="{{ url_for('main.manage') }}" class="btn btn-back ms-2">
                 <i class="bi bi-database me-2"></i>资料库管理
             </a>
         </div>
@@ -121,7 +121,7 @@
             <i class="bi bi-exclamation-circle d-block text-danger" style="font-size: 3rem;"></i>
             <h3 class="mt-3">未找到该藏品</h3>
             <p class="text-muted">请检查链接是否正确，或返回首页搜索。</p>
-            <a href="{{ url_for('index') }}" class="btn btn-back">
+            <a href="{{ url_for('main.index') }}" class="btn btn-back">
                 <i class="bi bi-arrow-left me-2"></i>返回首页
             </a>
         </div>

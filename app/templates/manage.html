@@ -108,7 +108,7 @@
                                 <td>{{ item.region }}</td>
                                 <td>{{ item.inheritor if item.inheritor else '-' }}</td>
                                 <td>
-                                    <a href="{{ url_for('detail', item_id=item.id) }}"
+                                    <a href="{{ url_for('main.detail', item_id=item.id) }}"
                                        class="btn btn-sm btn-outline-primary me-1" title="查看详情">
                                         <i class="bi bi-eye"></i>
                                     </a>
@@ -179,23 +179,22 @@
 
     confirmDeleteBtn.addEventListener('click', function() {
         if (deleteId) {
-            var form = document.createElement('form');
-            form.method = 'POST';
-            form.action = '{{ url_for("delete_item") }}';
-            var input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = 'item_id';
-            input.value = deleteId;
-            form.appendChild(input);
-
-            var csrfInput = document.createElement('input');
-            csrfInput.type = 'hidden';
-            csrfInput.name = 'csrf_token';
-            csrfInput.value = '{{ csrf_token() if csrf_token is defined else "" }}';
-            form.appendChild(csrfInput);
-
-            document.body.appendChild(form);
-            form.submit();
+            fetch('/api/items/' + deleteId, {
+                method: 'DELETE'
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                if (data.code === 200) {
+                    window.location.reload();
+                } else {
+                    alert(data.message || '删除失败，请稍后重试。');
+                }
+            })
+            .catch(function() {
+                alert('网络错误，请稍后重试。');
+            });
         }
     });
 
@@ -203,17 +202,18 @@
     document.getElementById('addForm').addEventListener('submit', function(e) {
         e.preventDefault();
         var formData = new FormData(this);
-        fetch('{{ url_for("add_item") }}', {
+        fetch('/api/items', {
             method: 'POST',
             body: formData
         })
         .then(function(response) {
-            if (response.ok) {
+            return response.json();
+        })
+        .then(function(data) {
+            if (data.code === 200) {
                 window.location.reload();
             } else {
-                return response.json().then(function(data) {
-                    alert(data.error || '添加失败，请稍后重试。');
-                });
+                alert(data.message || '添加失败，请稍后重试。');
             }
         })
         .catch(function() {

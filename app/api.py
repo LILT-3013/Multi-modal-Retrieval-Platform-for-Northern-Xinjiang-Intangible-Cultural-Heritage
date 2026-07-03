@@ -87,8 +87,10 @@ def search():
         results = multimodal_search(
             image_feature=image_feature,
             text_feature=text_feature,
+            query_text=text_query,
             image_weight=current_app.config['IMAGE_WEIGHT'],
             text_weight=current_app.config['TEXT_WEIGHT'],
+            keyword_weight=current_app.config.get('KEYWORD_WEIGHT', 0.3),
             top_k=top_k,
         )
     except Exception as e:

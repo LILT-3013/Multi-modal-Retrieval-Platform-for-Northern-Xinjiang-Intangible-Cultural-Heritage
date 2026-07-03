@@ -1,5 +1,14 @@
 # 临时上传目录
-.uploads/
+uploads/
+
+# SQLite 数据库文件
+instance/
+*.db
+
+# 临时测试文件
+test_temp.jpg
+test_*.py
+rebuild_*.py
 
 # Python后端缓存与虚拟环境
 __pycache__/
@@ -23,3 +32,8 @@ model_cache/
 # 系统垃圾文件
 Thumbs.db
 .DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp

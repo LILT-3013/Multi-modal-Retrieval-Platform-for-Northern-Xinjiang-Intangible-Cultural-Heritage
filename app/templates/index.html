@@ -19,6 +19,48 @@
     <div class="container">
         <div class="search-box">
             <form id="searchForm" enctype="multipart/form-data">
+                <!-- 推荐搜索词 -->
+                <div class="mb-4">
+                    <label class="form-label search-label">
+                        <i class="bi bi-lightbulb me-2"></i>试试这些关键词
+                    </label>
+                    <div class="suggestion-tags">
+                        <!-- 蒙古族皮雕马鞍相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="马鞍">马鞍</button>
+                        <button type="button" class="suggestion-tag" data-keyword="皮雕">皮雕</button>
+                        <button type="button" class="suggestion-tag" data-keyword="牛皮">牛皮</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族皮雕马鞍">蒙古族皮雕马鞍</button>
+                        <!-- 马头琴相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="马头琴">马头琴</button>
+                        <button type="button" class="suggestion-tag" data-keyword="乐器">乐器</button>
+                        <!-- 蒙古包相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古包">蒙古包</button>
+                        <button type="button" class="suggestion-tag" data-keyword="毡房">毡房</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古包制作技艺">蒙古包制作技艺</button>
+                        <!-- 剪纸相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="剪纸">剪纸</button>
+                        <button type="button" class="suggestion-tag" data-keyword="红纸">红纸</button>
+                        <button type="button" class="suggestion-tag" data-keyword="和林格尔剪纸">和林格尔剪纸</button>
+                        <!-- 银饰相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="银饰">银饰</button>
+                        <button type="button" class="suggestion-tag" data-keyword="松石">松石</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族银饰">蒙古族银饰</button>
+                        <!-- 呼麦相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="呼麦">呼麦</button>
+                        <button type="button" class="suggestion-tag" data-keyword="喉音">喉音</button>
+                        <button type="button" class="suggestion-tag" data-keyword="呼麦（喉音唱法）">呼麦（喉音唱法）</button>
+                        <!-- 刺绣相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="刺绣">刺绣</button>
+                        <button type="button" class="suggestion-tag" data-keyword="丝线">丝线</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族刺绣">蒙古族刺绣</button>
+                        <!-- 弓箭相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="弓箭">弓箭</button>
+                        <button type="button" class="suggestion-tag" data-keyword="那达慕">那达慕</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族弓箭制作技艺">蒙古族弓箭制作技艺</button>
+                    </div>
+                    <p class="suggestion-hint">点击关键词填入搜索框，再点击"开始检索"</p>
+                </div>
+
                 <!-- 文本搜索 -->
                 <div class="mb-4">
                     <label for="searchText" class="form-label search-label">
@@ -89,6 +131,15 @@
                 {% for item in results %}
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="result-card">
+                    <div class="result-card-image">
+                        {% if item.image_filename %}
+                        <img src="{{ url_for('main.serve_image', filename=item.image_filename) }}" alt="{{ item.name }}">
+                        {% else %}
+                        <div class="result-card-image-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                        {% endif %}
+                    </div>
                     <div class="result-card-header">
                         <h5 class="result-name">{{ item.name }}</h5>
                         <span class="badge category-badge">{{ item.category }}</span>
@@ -113,7 +164,7 @@
                         <p><i class="bi bi-geo-alt me-1"></i><strong>地区：</strong>{{ item.region }}</p>
                         <p><i class="bi bi-person me-1"></i><strong>传承人：</strong>{{ item.inheritor }}</p>
                     </div>
-                    <a href="{{ url_for('detail', item_id=item.id) }}" class="btn btn-detail">
+                    <a href="{{ url_for('main.detail', item_id=item.id) }}" class="btn btn-detail">
                         <i class="bi bi-eye me-1"></i>查看详情
                     </a>
                 </div>

@@ -6,6 +6,37 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     // ==========================================
+    // 推荐搜索词（点击填入搜索框，不自动搜索）
+    // ==========================================
+    var suggestionTags = document.querySelectorAll('.suggestion-tag');
+    var searchTextInput = document.getElementById('searchText');
+
+    suggestionTags.forEach(function (tag) {
+        tag.addEventListener('click', function () {
+            var keyword = this.getAttribute('data-keyword');
+            if (searchTextInput) {
+                // 填入搜索框
+                searchTextInput.value = keyword;
+                // 聚焦到搜索框，方便用户修改或按回车搜索
+                searchTextInput.focus();
+                // 光标移到文字末尾
+                searchTextInput.setSelectionRange(keyword.length, keyword.length);
+            }
+            // 高亮当前选中的标签
+            suggestionTags.forEach(function (t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            // 不自动搜索，用户需要手动点击"开始检索"
+        });
+    });
+
+    // 手动输入时清除标签高亮
+    if (searchTextInput) {
+        searchTextInput.addEventListener('input', function () {
+            suggestionTags.forEach(function (t) { t.classList.remove('active'); });
+        });
+    }
+
+    // ==========================================
     // 图片上传与拖拽处理
     // ==========================================
     var uploadZone = document.getElementById('uploadZone');
@@ -186,6 +217,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
             col.innerHTML =
                 '<div class="result-card">' +
+                '    <div class="result-card-image">' +
+                '        <img src="/images/' + encodeURIComponent(item.image_filename || '') + '" alt="' + escapeHtml(item.name) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
+                '        <div class="result-card-image-placeholder" style="display:none;">' +
+                '            <i class="bi bi-image"></i>' +
+                '        </div>' +
+                '    </div>' +
                 '    <div class="result-card-header">' +
                 '        <h5 class="result-name">' + escapeHtml(item.name) + '</h5>' +
                 '        <span class="badge category-badge">' + escapeHtml(item.category) + '</span>' +

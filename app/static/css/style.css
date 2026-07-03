@@ -159,6 +159,47 @@ body {
     margin-bottom: 0.5rem;
 }
 
+/* 推荐搜索词标签 */
+.suggestion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.suggestion-tag:hover {
+    background-color: var(--color-gold-light);
+    color: var(--color-primary);
+    border-color: var(--color-gold);
+    transform: translateY(-1px);
+}
+
+.suggestion-tag.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.suggestion-hint {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
 .search-input {
     border: 2px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -358,6 +399,35 @@ body {
     box-shadow: var(--shadow-lg);
     transform: translateY(-4px);
     border-color: var(--color-gold);
+}
+
+/* 结果卡片图片 */
+.result-card-image {
+    width: 100%;
+    height: 180px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background-color: var(--color-bg);
+    position: relative;
+}
+
+.result-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.result-card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--color-bg-light), var(--color-bg));
 }
 
 .result-card-header {

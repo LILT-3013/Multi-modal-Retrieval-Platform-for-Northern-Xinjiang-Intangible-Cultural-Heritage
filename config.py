@@ -17,9 +17,10 @@ class Config:
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 最大 16MB
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'bmp'}
 
-    # 多模态检索权重
-    IMAGE_WEIGHT = 0.6    # 图像特征权重
-    TEXT_WEIGHT = 0.4     # 文本特征权重
+    # 多模态检索权重（三项权重之和应为 1.0）
+    IMAGE_WEIGHT = 0.4     # 图像特征权重
+    TEXT_WEIGHT = 0.3      # 文本 TF-IDF 语义权重
+    KEYWORD_WEIGHT = 0.3   # 关键词精确匹配权重
 
     # 返回结果数量
     TOP_K = 5

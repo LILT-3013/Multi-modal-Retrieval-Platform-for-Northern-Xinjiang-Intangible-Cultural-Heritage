@@ -2,7 +2,7 @@
 北疆非遗多模态检索平台 - 页面路由
 """
 import os
-from flask import Blueprint, render_template, request, jsonify
+from flask import Blueprint, render_template, request, jsonify, send_from_directory, current_app
 from app.database import HeritageItem
 from app.utils.image_feature import ImageFeatureExtractor
 from app.utils.text_feature import TextFeatureExtractor
@@ -53,3 +53,18 @@ def detail(item_id):
 def about():
     """关于页面 - 项目介绍"""
     return render_template('about.html')
+
+
+@main_bp.route('/images/<path:filename>')
+def serve_image(filename):
+    """提供藏品图片访问"""
+    # 先从示例图片目录找
+    sample_dir = current_app.config.get('SAMPLE_IMAGES_DIR', '')
+    if sample_dir and os.path.exists(os.path.join(sample_dir, filename)):
+        return send_from_directory(sample_dir, filename)
+    # 再从上传目录找
+    upload_dir = current_app.config['UPLOAD_FOLDER']
+    if os.path.exists(os.path.join(upload_dir, filename)):
+        return send_from_directory(upload_dir, filename)
+    # 都没有返回 404
+    return 'Image not found', 404
