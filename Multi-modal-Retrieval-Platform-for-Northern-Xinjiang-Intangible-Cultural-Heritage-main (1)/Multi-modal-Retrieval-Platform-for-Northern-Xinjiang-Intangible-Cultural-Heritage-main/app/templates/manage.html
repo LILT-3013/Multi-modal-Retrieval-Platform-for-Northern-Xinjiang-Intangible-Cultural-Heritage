@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}资料库管理{% endblock %}
+
+{% block content %}
+<section class="manage-section">
+    <div class="container">
+        <!-- 页面标题与统计 -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="page-title">
+                <i class="bi bi-database-gear me-2"></i>非遗资料库管理
+            </h1>
+            <div class="stat-badge" id="totalBadge">
+                <i class="bi bi-box-seam me-1"></i>馆藏总数：<strong id="totalCount">{{ items|length if items else 0 }}</strong>
+            </div>
+        </div>
+
+        <!-- 添加藏品表单 -->
+        <div class="card manage-card mb-4">
+            <div class="card-header manage-card-header">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>添加藏品</h5>
+            </div>
+            <div class="card-body">
+                <form id="addForm" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="itemName" class="form-label">藏品名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="itemName" name="name" required placeholder="请输入藏品名称">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemCategory" class="form-label">类别 <span class="text-danger">*</span></label>
+                            <select class="form-select" id="itemCategory" name="category" required>
+                                <option value="" disabled selected>请选择类别</option>
+                                <option value="传统美术">传统美术</option>
+                                <option value="传统技艺">传统技艺</option>
+                                <option value="传统音乐">传统音乐</option>
+                                <option value="传统舞蹈">传统舞蹈</option>
+                                <option value="传统戏剧">传统戏剧</option>
+                                <option value="传统医药">传统医药</option>
+                                <option value="民俗">民俗</option>
+                                <option value="民间文学">民间文学</option>
+                                <option value="曲艺">曲艺</option>
+                                <option value="传统体育">传统体育</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemCraft" class="form-label">工艺</label>
+                            <input type="text" class="form-control" id="itemCraft" name="craft" placeholder="请输入工艺类型">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemRegion" class="form-label">地区 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="itemRegion" name="region" required placeholder="如：呼和浩特、锡林郭勒">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemMaterial" class="form-label">材质</label>
+                            <input type="text" class="form-control" id="itemMaterial" name="material" placeholder="请输入主要材质">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemInheritor" class="form-label">传承人</label>
+                            <input type="text" class="form-control" id="itemInheritor" name="inheritor" placeholder="请输入传承人姓名">
+                        </div>
+                        <div class="col-12">
+                            <label for="itemDescription" class="form-label">详细描述</label>
+                            <textarea class="form-control" id="itemDescription" name="description" rows="3"
+                                      placeholder="请输入藏品的详细描述，包括历史渊源、制作方法、文化价值等信息"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemImage" class="form-label">藏品图片</label>
+                            <input type="file" class="form-control" id="itemImage" name="image"
+                                   accept="image/jpeg,image/png,image/webp">
+                            <div class="form-text">支持 JPG、PNG、WEBP 格式</div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-manage-add">
+                                <i class="bi bi-plus-lg me-1"></i>添加藏品
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 藏品列表 -->
+        <div class="card manage-card">
+            <div class="card-header manage-card-header">
+                <h5 class="mb-0"><i class="bi bi-table me-2"></i>藏品列表</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover manage-table mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">ID</th>
+                                <th>名称</th>
+                                <th>类别</th>
+                                <th>地区</th>
+                                <th>传承人</th>
+                                <th style="width: 150px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            {% if items %}
+                                {% for item in items %}
+                            <tr>
+                                <td>{{ item.id }}</td>
+                                <td>{{ item.name }}</td>
+                                <td><span class="badge category-badge">{{ item.category }}</span></td>
+                                <td>{{ item.region }}</td>
+                                <td>{{ item.inheritor if item.inheritor else '-' }}</td>
+                                <td>
+                                    <a href="{{ url_for('main.detail', item_id=item.id) }}"
+                                       class="btn btn-sm btn-outline-primary me-1" title="查看详情">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-delete"
+                                            data-id="{{ item.id }}" data-name="{{ item.name }}"
+                                            title="删除" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                                {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-5">
+                                    <i class="bi bi-inbox d-block fs-1 mb-2"></i>
+                                    暂无藏品数据，请先添加藏品。
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 删除确认模态框 -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content manage-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle text-danger me-2"></i>确认删除
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除藏品 <strong id="deleteItemName" class="text-danger"></strong> 吗？</p>
+                <p class="text-muted mb-0">此操作不可撤销，删除后数据将无法恢复。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <i class="bi bi-trash me-1"></i>确认删除
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 删除确认弹窗逻辑
+    var deleteModal = document.getElementById('deleteModal');
+    var deleteItemName = document.getElementById('deleteItemName');
+    var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    var deleteId = null;
+
+    deleteModal.addEventListener('show.bs.modal', function(event) {
+        var button = event.relatedTarget;
+        if (button) {
+            deleteId = button.getAttribute('data-id');
+            deleteItemName.textContent = button.getAttribute('data-name');
+        }
+    });
+
+    confirmDeleteBtn.addEventListener('click', function() {
+        if (deleteId) {
+            fetch('/api/items/' + deleteId, {
+                method: 'DELETE'
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                if (data.code === 200) {
+                    window.location.reload();
+                } else {
+                    alert(data.message || '删除失败，请稍后重试。');
+                }
+            })
+            .catch(function() {
+                alert('网络错误，请稍后重试。');
+            });
+        }
+    });
+
+    // 添加表单提交
+    document.getElementById('addForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+        fetch('/api/items', {
+            method: 'POST',
+            body: formData
+        })
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            if (data.code === 200) {
+                window.location.reload();
+            } else {
+                alert(data.message || '添加失败，请稍后重试。');
+            }
+        })
+        .catch(function() {
+            alert('网络错误，请稍后重试。');
+        });
+    });
+</script>
+{% endblock %}

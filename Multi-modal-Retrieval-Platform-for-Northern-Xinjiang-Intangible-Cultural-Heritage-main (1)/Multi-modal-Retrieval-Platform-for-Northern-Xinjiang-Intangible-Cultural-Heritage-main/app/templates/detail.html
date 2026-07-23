@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name if item else '藏品详情' }}{% endblock %}
+
+{% block content %}
+<section class="detail-section">
+    <div class="container">
+        <!-- 面包屑导航 -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb detail-breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('main.index') }}">
+                        <i class="bi bi-house-door me-1"></i>首页
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('main.manage') }}">资料库</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ item.name if item else '藏品详情' }}
+                </li>
+            </ol>
+        </nav>
+
+        {% if item %}
+        <!-- 藏品名称 -->
+        <div class="text-center mb-4">
+            <h1 class="detail-title">{{ item.name }}</h1>
+        </div>
+
+        <!-- 信息卡片区域 -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-8">
+                <div class="card detail-card">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="detail-info-item">
+                                    <i class="bi bi-tag detail-info-icon"></i>
+                                    <div>
+                                        <span class="detail-info-label">类别</span>
+                                        <span class="detail-info-value">
+                                            <span class="badge category-badge">{{ item.category }}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="detail-info-item">
+                                    <i class="bi bi-tools detail-info-icon"></i>
+                                    <div>
+                                        <span class="detail-info-label">工艺</span>
+                                        <span class="detail-info-value">{{ item.craft if item.craft else '暂无记录' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="detail-info-item">
+                                    <i class="bi bi-geo-alt detail-info-icon"></i>
+                                    <div>
+                                        <span class="detail-info-label">地区</span>
+                                        <span class="detail-info-value">{{ item.region if item.region else '暂无记录' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="detail-info-item">
+                                    <i class="bi bi-box detail-info-icon"></i>
+                                    <div>
+                                        <span class="detail-info-label">材质</span>
+                                        <span class="detail-info-value">{{ item.material if item.material else '暂无记录' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="detail-info-item">
+                                    <i class="bi bi-person detail-info-icon"></i>
+                                    <div>
+                                        <span class="detail-info-label">传承人</span>
+                                        <span class="detail-info-value">{{ item.inheritor if item.inheritor else '暂无记录' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 详细描述 -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card detail-card">
+                    <div class="card-header detail-desc-header">
+                        <h5 class="mb-0"><i class="bi bi-file-text me-2"></i>详细描述</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if item.description %}
+                        <p class="detail-description">{{ item.description }}</p>
+                        {% else %}
+                        <p class="text-muted">暂无详细描述信息。</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="text-center">
+            <a href="{{ url_for('main.index') }}" class="btn btn-back">
+                <i class="bi bi-arrow-left me-2"></i>返回检索
+            </a>
+            <a href="{{ url_for('main.manage') }}" class="btn btn-back ms-2">
+                <i class="bi bi-database me-2"></i>资料库管理
+            </a>
+        </div>
+
+        {% else %}
+        <!-- 藏品不存在 -->
+        <div class="text-center py-5">
+            <i class="bi bi-exclamation-circle d-block text-danger" style="font-size: 3rem;"></i>
+            <h3 class="mt-3">未找到该藏品</h3>
+            <p class="text-muted">请检查链接是否正确，或返回首页搜索。</p>
+            <a href="{{ url_for('main.index') }}" class="btn btn-back">
+                <i class="bi bi-arrow-left me-2"></i>返回首页
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

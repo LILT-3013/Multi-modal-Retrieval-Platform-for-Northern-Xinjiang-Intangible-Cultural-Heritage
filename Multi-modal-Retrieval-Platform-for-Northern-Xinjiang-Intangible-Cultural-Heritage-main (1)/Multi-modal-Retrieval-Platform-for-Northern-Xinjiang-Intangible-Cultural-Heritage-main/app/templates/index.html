@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 多模态检索{% endblock %}
+
+{% block content %}
+<!-- 搜索页面主体 -->
+<section class="search-hero">
+    <div class="container text-center">
+        <h1 class="hero-title">北疆非物质文化遗产多模态检索平台</h1>
+        <p class="hero-subtitle">
+            通过文本描述或图片上传，智能检索北疆地区非物质文化遗产藏品，<br>
+            融合语义理解与视觉特征匹配，为您提供精准的文化遗产检索体验。
+        </p>
+    </div>
+</section>
+
+<!-- 搜索区域 -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-box">
+            <form id="searchForm" enctype="multipart/form-data">
+                <!-- 推荐搜索词 -->
+                <div class="mb-4">
+                    <label class="form-label search-label">
+                        <i class="bi bi-lightbulb me-2"></i>试试这些关键词
+                    </label>
+                    <div class="suggestion-tags">
+                        <!-- 蒙古族皮雕马鞍相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="马鞍">马鞍</button>
+                        <button type="button" class="suggestion-tag" data-keyword="皮雕">皮雕</button>
+                        <button type="button" class="suggestion-tag" data-keyword="牛皮">牛皮</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族皮雕马鞍">蒙古族皮雕马鞍</button>
+                        <!-- 马头琴相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="马头琴">马头琴</button>
+                        <button type="button" class="suggestion-tag" data-keyword="乐器">乐器</button>
+                        <!-- 蒙古包相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古包">蒙古包</button>
+                        <button type="button" class="suggestion-tag" data-keyword="毡房">毡房</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古包制作技艺">蒙古包制作技艺</button>
+                        <!-- 剪纸相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="剪纸">剪纸</button>
+                        <button type="button" class="suggestion-tag" data-keyword="红纸">红纸</button>
+                        <button type="button" class="suggestion-tag" data-keyword="和林格尔剪纸">和林格尔剪纸</button>
+                        <!-- 银饰相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="银饰">银饰</button>
+                        <button type="button" class="suggestion-tag" data-keyword="松石">松石</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族银饰">蒙古族银饰</button>
+                        <!-- 呼麦相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="呼麦">呼麦</button>
+                        <button type="button" class="suggestion-tag" data-keyword="喉音">喉音</button>
+                        <button type="button" class="suggestion-tag" data-keyword="呼麦（喉音唱法）">呼麦（喉音唱法）</button>
+                        <!-- 刺绣相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="刺绣">刺绣</button>
+                        <button type="button" class="suggestion-tag" data-keyword="丝线">丝线</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族刺绣">蒙古族刺绣</button>
+                        <!-- 弓箭相关 -->
+                        <button type="button" class="suggestion-tag" data-keyword="弓箭">弓箭</button>
+                        <button type="button" class="suggestion-tag" data-keyword="那达慕">那达慕</button>
+                        <button type="button" class="suggestion-tag" data-keyword="蒙古族弓箭制作技艺">蒙古族弓箭制作技艺</button>
+                    </div>
+                    <p class="suggestion-hint">点击关键词填入搜索框，再点击"开始检索"</p>
+                </div>
+
+                <!-- 文本搜索 -->
+                <div class="mb-4">
+                    <label for="searchText" class="form-label search-label">
+                        <i class="bi bi-chat-left-text me-2"></i>文本描述搜索
+                    </label>
+                    <input type="text" class="form-control form-control-lg search-input" id="searchText"
+                           name="search_text"
+                           placeholder="输入描述，如：黑色皮雕马鞍、呼和浩特传统风箱">
+                </div>
+
+                <!-- 图片上传 -->
+                <div class="mb-4">
+                    <label class="form-label search-label">
+                        <i class="bi bi-image me-2"></i>图片搜索
+                    </label>
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content" id="uploadContent">
+                            <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                            <p class="upload-text">将图片拖拽到此处，或点击选择文件</p>
+                            <p class="upload-hint">支持 JPG、PNG、WEBP 格式，单张不超过 10MB</p>
+                        </div>
+                        <div class="upload-preview d-none" id="uploadPreview">
+                            <img id="previewImage" class="preview-img" src="" alt="预览图片">
+                            <button type="button" class="btn btn-sm btn-outline-danger upload-remove" id="removeImage">
+                                <i class="bi bi-x-circle me-1"></i>移除图片
+                            </button>
+                        </div>
+                        <input type="file" id="imageInput" name="search_image"
+                               class="d-none" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                </div>
+
+                <!-- 搜索按钮 -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-search" id="searchBtn">
+                        <i class="bi bi-search me-2"></i>开始检索
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 加载动画 -->
+<section class="loading-section d-none" id="loadingSection">
+    <div class="container text-center">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">正在检索中，请稍候...</p>
+    </div>
+</section>
+
+<!-- 搜索结果区域 -->
+<section class="results-section d-none" id="resultsSection">
+    <div class="container">
+        <div class="results-header">
+            <h2 class="results-title">
+                <i class="bi bi-list-ul me-2"></i>检索结果
+            </h2>
+            <p class="results-count" id="resultsCount"></p>
+        </div>
+
+        <div class="row" id="resultsContainer">
+            {% if results %}
+                {% for item in results %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="result-card">
+                    <div class="result-card-image">
+                        {% if item.image_filename %}
+                        <img src="{{ url_for('main.serve_image', filename=item.image_filename) }}" alt="{{ item.name }}">
+                        {% else %}
+                        <div class="result-card-image-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="result-card-header">
+                        <h5 class="result-name">{{ item.name }}</h5>
+                        <span class="badge category-badge">{{ item.category }}</span>
+                    </div>
+                    <!-- 相似度进度条 -->
+                    <div class="similarity-bar mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="similarity-label">相似度</span>
+                            <span class="similarity-value">{{ "%.1f"|format(item.similarity * 100) }}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar similarity-progress"
+                                 role="progressbar"
+                                 style="width: {{ (item.similarity * 100)|int }}%"
+                                 aria-valuenow="{{ (item.similarity * 100)|int }}"
+                                 aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-info">
+                        <p><i class="bi bi-tools me-1"></i><strong>工艺：</strong>{{ item.craft }}</p>
+                        <p><i class="bi bi-geo-alt me-1"></i><strong>地区：</strong>{{ item.region }}</p>
+                        <p><i class="bi bi-person me-1"></i><strong>传承人：</strong>{{ item.inheritor }}</p>
+                    </div>
+                    <a href="{{ url_for('main.detail', item_id=item.id) }}" class="btn btn-detail">
+                        <i class="bi bi-eye me-1"></i>查看详情
+                    </a>
+                </div>
+            </div>
+                {% endfor %}
+            {% else %}
+            <!-- 空结果由 JS 动态填充 -->
+            {% endif %}
+        </div>
+
+        <!-- 无结果提示 -->
+        <div class="no-results d-none" id="noResults">
+            <i class="bi bi-inbox no-results-icon"></i>
+            <p class="no-results-text">未找到匹配的非遗藏品，请尝试修改搜索条件。</p>
+        </div>
+    </div>
+</section>
+
+<!-- AI助手对话框 -->
+<button id="chatToggleBtn" class="chat-toggle-btn">
+    <i class="bi bi-chat-dots"></i>
+    <span>智能助手</span>
+</button>
+
+<div id="chatDialog" class="chat-dialog d-none">
+    <div class="chat-dialog-header">
+        <div class="chat-dialog-title">
+            <i class="bi bi-robot me-2"></i>
+            <span>非遗智能助手</span>
+        </div>
+        <button id="closeChatBtn" class="chat-close-btn">
+            <i class="bi bi-x"></i>
+        </button>
+    </div>
+
+    <div class="chat-dialog-body" id="chatMessages">
+        <div class="chat-message chat-message-bot">
+            <div class="chat-avatar">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div class="chat-content">
+                <p>您好！我是北疆非遗智能助手。</p>
+                <p>您可以向我提问关于北疆非遗的问题，例如：</p>
+                <ul class="chat-suggestions">
+                    <li>蒙古族皮雕马鞍的工艺特点是什么？</li>
+                    <li>马头琴的传承人有哪些？</li>
+                    <li>内蒙古有哪些国家级非遗项目？</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-dialog-footer">
+        <div class="chat-input-group">
+            <input type="text" id="chatInput" class="chat-input" placeholder="输入您的问题...">
+            <button id="sendChatBtn" class="chat-send-btn">
+                <i class="bi bi-send"></i>
+            </button>
+        </div>
+        <div class="chat-upload-area" id="chatUploadArea">
+            <label for="chatImageInput" class="chat-upload-label">
+                <i class="bi bi-image"></i>
+            </label>
+            <input type="file" id="chatImageInput" class="d-none" accept="image/jpeg,image/png,image/webp">
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 搜索页面专用逻辑由 main.js 统一处理
+</script>
+{% endblock %}
